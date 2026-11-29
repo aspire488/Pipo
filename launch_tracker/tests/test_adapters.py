@@ -161,8 +161,8 @@ class ProductHuntTests(unittest.TestCase):
 class FreebuffTests(unittest.TestCase):
     def test_manual_observation(self):
         store = FakeStore({"observations": [
-            {"date": "2026-11-01", "downloads": 12},
-            {"date": "2026-11-13", "downloads": 23, "source": "README"}], })
+            {"date": "2026-11-27", "downloads": 12},
+            {"date": "2026-11-28", "downloads": 23, "source": "README"}], })
         result = freebuff_adapter.collect(FakeClient({}), {}, store=store)
         self.assertEqual(result["status"], "manual")
         self.assertEqual(result["metrics"]["downloads"], 23)
