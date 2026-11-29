@@ -183,8 +183,10 @@ class FreebuffTests(unittest.TestCase):
         # Cloud runs start with no data/ dir; the tracked seed keeps the baseline.
         config = {"freebuff": {"seed_file": "config/freebuff.json"}}
         result = freebuff_adapter.collect(FakeClient({}), config, store=FakeStore({}))
-        self.assertEqual(result["status"], "manual")
+        # The tracked observation is retained, but is now outside the freshness window.
+        self.assertEqual(result["status"], "partial")
         self.assertEqual(result["metrics"]["downloads"], 23)
+        self.assertTrue(any("stale" in note for note in result["notes"]))
 
 
 class XerjTests(unittest.TestCase):
