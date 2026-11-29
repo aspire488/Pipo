@@ -21,6 +21,7 @@
 <br/><br/>
 
 <img src="https://img.shields.io/github/v/release/aspire488/Pipo?display_name=tag&style=flat-square&color=8FF5E2&label=LATEST%20RELEASE" alt="Latest release"/>
+<img src="https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20DOWNLOADS" alt="Pipo v1.0 GitHub APK downloads"/>
 <img src="https://img.shields.io/github/actions/workflow/status/aspire488/Pipo/build-apk.yml?branch=main&style=flat-square&label=ANDROID%20BUILD" alt="Android build status"/>
 <img src="https://img.shields.io/github/actions/workflow/status/aspire488/Pipo/web-pages.yml?branch=main&style=flat-square&label=WEB%20DEPLOY" alt="Web deploy status"/>
 <img src="https://img.shields.io/github/license/aspire488/Pipo?style=flat-square&color=8FF5E2" alt="MIT license"/>
@@ -59,7 +60,7 @@ You don't manage him. You drop in and discover what happened.
 
 ## A SMALL, REAL LAUNCH — 14 NOVEMBER 2026
 
-Pipo has begun reaching beyond its developer's own devices. The **v1.0 GitHub release asset recorded 62 APK downloads as of 29 November 2026**.
+Pipo has begun reaching beyond its developer's own devices. The **v1.0 GitHub APK download count updates automatically** from GitHub Release statistics: [![Pipo v1.0 APK downloads](https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20downloads)](https://github.com/aspire488/Pipo/releases/tag/v1.0).
 
 This is a platform-reported download count, not 62 confirmed people or installations. GitHub does not identify unique downloaders, and Pipo deliberately has no analytics or account system to measure installs or retention. The count may include repeat downloads and verification activity.
 
