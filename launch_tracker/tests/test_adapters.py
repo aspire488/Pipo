@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 from adapters import fdroid as fdroid_adapter
@@ -160,9 +161,12 @@ class ProductHuntTests(unittest.TestCase):
 
 class FreebuffTests(unittest.TestCase):
     def test_manual_observation(self):
+        today = datetime.now(timezone.utc).date()
+        previous_date = (today - timedelta(days=2)).isoformat()
+        latest_date = (today - timedelta(days=1)).isoformat()
         store = FakeStore({"observations": [
-            {"date": "2026-11-27", "downloads": 12},
-            {"date": "2026-11-28", "downloads": 23, "source": "README"}], })
+            {"date": previous_date, "downloads": 12},
+            {"date": latest_date, "downloads": 23, "source": "README"}], })
         result = freebuff_adapter.collect(FakeClient({}), {}, store=store)
         self.assertEqual(result["status"], "manual")
         self.assertEqual(result["metrics"]["downloads"], 23)
