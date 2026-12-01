@@ -22,6 +22,10 @@ on:
         description: "Send the daily digest email now"
         type: boolean
         default: false
+      smtp_test:
+        description: "Send a real SMTP test email"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -85,7 +89,7 @@ jobs:
 
       # Diagnose the network path without printing the configured host or secrets.
       - name: Diagnose SMTP endpoint reachability
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || inputs.smtp_test == true
         run: |
           python - <<'PY'
           import os, socket
@@ -104,10 +108,9 @@ jobs:
                   print("TCP", port, "unreachable:", type(exc).__name__)
           PY
 
-      # A code change to the mailer triggers one real delivery check.
+      # Only send a real test message when explicitly requested at dispatch.
       - name: SMTP delivery smoke test
-        if: github.event_name == 'push'
-        continue-on-error: true
+        if: inputs.smtp_test == true
         run: python launch_tracker/launch_tracker.py --test-email
 
       - name: Show recent events
