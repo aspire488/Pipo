@@ -1,6 +1,6 @@
 # Pipo - Launch Intelligence Report
 
-**Generated:** 2026-12-01T16:15:29Z  
+**Generated:** 2026-12-01T16:16:17Z  
 **Platforms:** 8 configured, 5 measured, 2 needing attention  
 **Method:** public endpoints only; no app analytics, no install telemetry.  
 **Snapshot:** `launch_tracker/data/latest.json` (git-ignored)
@@ -23,11 +23,11 @@
 
 | Signal | Value | Source | Observed |
 |---|---|---|---|
-| GitHub APK downloads | 64 | GitHub REST API | 2026-12-01T16:15:21Z |
-| Freebuff downloads | 23 | manual observation | 2026-12-01T16:15:26Z |
-| Latest GitHub release | v1.0 | GitHub REST API | 2026-12-01T16:15:21Z |
-| F-Droid package page | 404 | f-droid.org | 2026-12-01T16:15:24Z |
-| F-Droid MR | closed | gitlab.com API | 2026-12-01T16:15:24Z |
+| GitHub APK downloads | 64 | GitHub REST API | 2026-12-01T16:16:10Z |
+| Freebuff downloads | 23 | manual observation | 2026-12-01T16:16:14Z |
+| Latest GitHub release | v1.0 | GitHub REST API | 2026-12-01T16:16:10Z |
+| F-Droid package page | 404 | f-droid.org | 2026-12-01T16:16:13Z |
+| F-Droid MR | closed | gitlab.com API | 2026-12-01T16:16:13Z |
 
 Reported downloads across counters: **87** (GitHub 64 + Freebuff 23). This is a non-deduplicated sum of two different platform counters, not a number of people.
 
@@ -134,14 +134,14 @@ Reported downloads across counters: **87** (GitHub 64 + Freebuff 23). This is a 
 
 | Platform | Status | Source | Observed |
 |---|---|---|---|
-| GitHub | measured | https://github.com/aspire488/Pipo, https://api.github.com/repos/aspire488/Pipo | 2026-12-01T16:15:21Z |
-| F-Droid | measured | https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356, https://f-droid.org/packages/com.pipo.robot/ | 2026-12-01T16:15:24Z |
-| Reddit | BLOCKED by platform | https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/ | 2026-12-01T16:15:24Z |
-| Hacker News | measured | https://hn.algolia.com, https://news.ycombinator.com | 2026-12-01T16:15:26Z |
-| Product Hunt | needs credentials | https://www.producthunt.com/products/pipo-2, https://api.producthunt.com/v2/api/graphql | 2026-12-01T16:15:26Z |
-| Freebuff | partial | -- | 2026-12-01T16:15:26Z |
-| Public surfaces | partial | https://github.com/aspire488/Pipo, https://github.com/aspire488/Pipo/releases/tag/v1.0, https://aspire488.github.io/Pipo/ | 2026-12-01T16:15:29Z |
-| XERJ | unsupported | -- | 2026-12-01T16:15:29Z |
+| GitHub | measured | https://github.com/aspire488/Pipo, https://api.github.com/repos/aspire488/Pipo | 2026-12-01T16:16:10Z |
+| F-Droid | measured | https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356, https://f-droid.org/packages/com.pipo.robot/ | 2026-12-01T16:16:13Z |
+| Reddit | BLOCKED by platform | https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/ | 2026-12-01T16:16:14Z |
+| Hacker News | measured | https://hn.algolia.com, https://news.ycombinator.com | 2026-12-01T16:16:14Z |
+| Product Hunt | needs credentials | https://www.producthunt.com/products/pipo-2, https://api.producthunt.com/v2/api/graphql | 2026-12-01T16:16:14Z |
+| Freebuff | partial | -- | 2026-12-01T16:16:14Z |
+| Public surfaces | partial | https://github.com/aspire488/Pipo, https://github.com/aspire488/Pipo/releases/tag/v1.0, https://aspire488.github.io/Pipo/ | 2026-12-01T16:16:17Z |
+| XERJ | unsupported | -- | 2026-12-01T16:16:17Z |
 
 ## Measurement definitions
 
