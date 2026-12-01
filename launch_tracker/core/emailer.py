@@ -190,6 +190,13 @@ class Emailer:
                     if isinstance(exc, (smtplib.SMTPAuthenticationError,
                                         smtplib.SMTPRecipientsRefused)):
                         return {"ok": False, "attempts": attempts, "detail": last_error}
+                    # Only connection/transport failures justify switching
+                    # Gmail ports. Protocol/authentication errors should not
+                    # be hidden by a second transport attempt.
+                    transport_error = isinstance(
+                        exc, (smtplib.SMTPServerDisconnected, OSError, ssl.SSLError))
+                    if attempt == self.retries and not transport_error:
+                        return {"ok": False, "attempts": attempts, "detail": last_error}
                 if attempt < self.retries:
                     self._sleep(min(8, 2 ** (attempt - 1)))
         return {"ok": False, "attempts": attempts, "detail": last_error}
