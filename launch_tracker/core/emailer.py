@@ -193,9 +193,14 @@ class Emailer:
                     # Only connection/transport failures justify switching
                     # Gmail ports. Protocol/authentication errors should not
                     # be hidden by a second transport attempt.
-                    transport_error = isinstance(
-                        exc, (smtplib.SMTPServerDisconnected, OSError, ssl.SSLError))
-                    if attempt == self.retries and not transport_error:
+                    transport_error = (
+                        type(exc) is smtplib.SMTPServerDisconnected
+                        or isinstance(exc, (OSError, ssl.SSLError)))
+                    if transport_error:
+                        # Move to the alternate transport immediately; repeating
+                        # a dead socket/port three times only delays delivery.
+                        break
+                    if attempt == self.retries:
                         return {"ok": False, "attempts": attempts, "detail": last_error}
                 if attempt < self.retries:
                     self._sleep(min(8, 2 ** (attempt - 1)))
