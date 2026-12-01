@@ -152,10 +152,14 @@ class Emailer:
         for attempt in range(1, self.retries + 1):
             try:
                 context = ssl.create_default_context()
-                with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:
+                # Port 465 requires implicit TLS from connection time; 587 uses STARTTLS.
+                smtp_factory = smtplib.SMTP_SSL if self.port == 465 else smtplib.SMTP
+                kwargs = {"context": context} if self.port == 465 else {}
+                with smtp_factory(self.host, self.port, timeout=self.timeout, **kwargs) as smtp:
                     smtp.ehlo()
-                    smtp.starttls(context=context)
-                    smtp.ehlo()
+                    if self.port != 465:
+                        smtp.starttls(context=context)
+                        smtp.ehlo()
                     if self.username:
                         smtp.login(self.username, self.password)
                     refused = smtp.send_message(message)
