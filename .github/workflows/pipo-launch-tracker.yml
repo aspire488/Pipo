@@ -83,8 +83,28 @@ jobs:
         if: ${{ github.event.schedule == '30 3 * * *' || inputs.digest_only == true }}
         run: python launch_tracker/launch_tracker.py --digest
 
-      # A code change to the mailer triggers one real delivery check. This
-      # confirms the configured GitHub secrets work from a hosted runner.
+      # Diagnose the network path without printing the configured host or secrets.
+      - name: Diagnose SMTP endpoint reachability
+        if: github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          import os, socket
+          host = (os.getenv("SMTP_HOST") or "smtp.gmail.com").strip()
+          try:
+              configured = int((os.getenv("SMTP_PORT") or "587").strip())
+          except ValueError:
+              configured = 587
+          print("SMTP host is smtp.gmail.com:", host.lower() == "smtp.gmail.com")
+          print("Configured SMTP port:", configured if configured in (465, 587) else "custom")
+          for port in sorted({configured, 465, 587}):
+              try:
+                  with socket.create_connection((host, port), timeout=8):
+                      print("TCP", port, "reachable")
+              except Exception as exc:
+                  print("TCP", port, "unreachable:", type(exc).__name__)
+          PY
+
+      # A code change to the mailer triggers one real delivery check.
       - name: SMTP delivery smoke test
         if: github.event_name == 'push'
         continue-on-error: true
