@@ -149,30 +149,50 @@ class Emailer:
                     "detail": "email not configured: missing %s" % ", ".join(self.missing)}
         message = self._message(subject, text, html_body)
         last_error = "unknown error"
-        for attempt in range(1, self.retries + 1):
-            try:
-                context = ssl.create_default_context()
-                # Port 465 requires implicit TLS from connection time; 587 uses STARTTLS.
-                smtp_factory = smtplib.SMTP_SSL if self.port == 465 else smtplib.SMTP
-                kwargs = {"context": context} if self.port == 465 else {}
-                with smtp_factory(self.host, self.port, timeout=self.timeout, **kwargs) as smtp:
-                    smtp.ehlo()
-                    if self.port != 465:
-                        smtp.starttls(context=context)
+        # Gmail can close one transport unexpectedly from hosted CI runners.
+        # Try the alternate supported Gmail port only after a pre-acceptance
+        # connection failure. Never retry after send_message accepted the mail.
+        ports = [self.port]
+        if self.host.lower() == "smtp.gmail.com" and self.port in (465, 587):
+            ports.append(587 if self.port == 465 else 465)
+
+        attempts = 0
+        for port in ports:
+            for attempt in range(1, self.retries + 1):
+                attempts += 1
+                accepted = False
+                try:
+                    context = ssl.create_default_context()
+                    # Port 465 uses implicit TLS; port 587 uses STARTTLS.
+                    smtp_factory = smtplib.SMTP_SSL if port == 465 else smtplib.SMTP
+                    kwargs = {"context": context} if port == 465 else {}
+                    with smtp_factory(self.host, port, timeout=self.timeout, **kwargs) as smtp:
                         smtp.ehlo()
-                    if self.username:
-                        smtp.login(self.username, self.password)
-                    refused = smtp.send_message(message)
-                if refused:
-                    last_error = "recipient refused: %s" % ", ".join(refused)
-                else:
-                    return {"ok": True, "attempts": attempt,
+                        if port != 465:
+                            smtp.starttls(context=context)
+                            smtp.ehlo()
+                        if self.username:
+                            smtp.login(self.username, self.password)
+                        refused = smtp.send_message(message)
+                        accepted = not refused
+                    if refused:
+                        return {"ok": False, "attempts": attempts,
+                                "detail": "recipient refused: %s" % ", ".join(refused)}
+                    return {"ok": True, "attempts": attempts,
                             "detail": "SMTP accepted the message for %s" % self.recipient}
-            except (smtplib.SMTPException, OSError, ssl.SSLError) as exc:
-                last_error = str(exc)[:200]
-            if attempt < self.retries:
-                self._sleep(min(8, 2 ** (attempt - 1)))
-        return {"ok": False, "attempts": self.retries, "detail": last_error}
+                except (smtplib.SMTPException, OSError, ssl.SSLError) as exc:
+                    # The server may have accepted the message before the
+                    # connection dropped during QUIT/context cleanup.
+                    if accepted:
+                        return {"ok": True, "attempts": attempts,
+                                "detail": "SMTP accepted the message; connection closed during cleanup"}
+                    last_error = str(exc)[:200]
+                    if isinstance(exc, (smtplib.SMTPAuthenticationError,
+                                        smtplib.SMTPRecipientsRefused)):
+                        return {"ok": False, "attempts": attempts, "detail": last_error}
+                if attempt < self.retries:
+                    self._sleep(min(8, 2 ** (attempt - 1)))
+        return {"ok": False, "attempts": attempts, "detail": last_error}
 
 
 # ---------------------------------------------------------------------------
