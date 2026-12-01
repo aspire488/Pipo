@@ -161,18 +161,24 @@ class Emailer:
             for attempt in range(1, self.retries + 1):
                 attempts += 1
                 accepted = False
+                stage = "connect"
                 try:
                     context = ssl.create_default_context()
                     # Port 465 uses implicit TLS; port 587 uses STARTTLS.
                     smtp_factory = smtplib.SMTP_SSL if port == 465 else smtplib.SMTP
                     kwargs = {"context": context} if port == 465 else {}
                     with smtp_factory(self.host, port, timeout=self.timeout, **kwargs) as smtp:
+                        stage = "SMTP greeting"
                         smtp.ehlo()
                         if port != 465:
+                            stage = "STARTTLS negotiation"
                             smtp.starttls(context=context)
+                            stage = "EHLO after STARTTLS"
                             smtp.ehlo()
                         if self.username:
+                            stage = "authentication"
                             smtp.login(self.username, self.password)
+                        stage = "message submission"
                         refused = smtp.send_message(message)
                         accepted = not refused
                     if refused:
@@ -186,7 +192,7 @@ class Emailer:
                     if accepted:
                         return {"ok": True, "attempts": attempts,
                                 "detail": "SMTP accepted the message; connection closed during cleanup"}
-                    last_error = str(exc)[:200]
+                    last_error = "port %s during %s: %s" % (port, stage, str(exc)[:140])
                     if isinstance(exc, (smtplib.SMTPAuthenticationError,
                                         smtplib.SMTPRecipientsRefused)):
                         return {"ok": False, "attempts": attempts, "detail": last_error}
