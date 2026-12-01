@@ -111,6 +111,16 @@ class EmailerTests(unittest.TestCase):
         self.assertEqual(result["attempts"], 2)
         self.assertEqual(sleeps, [1])
 
+    def test_gmail_falls_back_to_starttls_when_implicit_tls_disconnects(self):
+        with mock.patch("core.emailer.smtplib.SMTP_SSL",
+                        side_effect=smtplib.SMTPServerDisconnected("connection closed")), \
+             mock.patch("core.emailer.smtplib.SMTP", side_effect=FakeSMTP):
+            result = Emailer(env={**ENV, "SMTP_PORT": "465"},
+                             sleep=lambda _: None).send("s", "t", "<p>h</p>")
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["attempts"], 2)
+        self.assertEqual(FakeSMTP.sent[-1].port, 587)
+
     def test_exhausted_retries_report_failure(self):
         fake = mock.Mock(side_effect=smtplib.SMTPException("always down"))
         with mock.patch("core.emailer.smtplib.SMTP", fake):
