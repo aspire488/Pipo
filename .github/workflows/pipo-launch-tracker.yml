@@ -1,6 +1,12 @@
 name: Pipo launch tracker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "launch_tracker/core/emailer.py"
+      - "launch_tracker/tests/test_emailer.py"
+      - ".github/workflows/pipo-launch-tracker.yml"
   schedule:
     # every 6 hours, offset from the hour to avoid the busy cron minute
     - cron: "17 */6 * * *"
@@ -76,6 +82,13 @@ jobs:
       - name: Send daily digest (09:00 IST)
         if: ${{ github.event.schedule == '30 3 * * *' || inputs.digest_only == true }}
         run: python launch_tracker/launch_tracker.py --digest
+
+      # A code change to the mailer triggers one real delivery check. This
+      # confirms the configured GitHub secrets work from a hosted runner.
+      - name: SMTP delivery smoke test
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python launch_tracker/launch_tracker.py --test-email
 
       - name: Show recent events
         if: always()
