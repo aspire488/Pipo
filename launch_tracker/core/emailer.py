@@ -195,7 +195,8 @@ class Emailer:
                     # be hidden by a second transport attempt.
                     transport_error = (
                         type(exc) is smtplib.SMTPServerDisconnected
-                        or isinstance(exc, (OSError, ssl.SSLError)))
+                        or isinstance(exc, ssl.SSLError)
+                        or (isinstance(exc, OSError) and not isinstance(exc, smtplib.SMTPException)))
                     if transport_error:
                         # Move to the alternate transport immediately; repeating
                         # a dead socket/port three times only delays delivery.
