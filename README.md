@@ -66,6 +66,14 @@ This is a platform-reported download count, not 62 confirmed people or installat
 
 Pipo is still early. If you try him, feedback, bug reports and thoughtful contributions are welcome.
 
+### FEEDBACK — HELP PIPO GROW
+
+Tried Pipo? Tell us what worked, what broke, and what should come next.
+
+**[Share anonymous feedback](https://tally.so/r/BEk2pA)**
+
+No account or email required.
+
 ---
 
 <div align="center">
