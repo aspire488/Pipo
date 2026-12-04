@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "tracker_version": "1.0.0",
-  "timestamp_utc": "2026-12-03T07:07:12Z",
-  "duration_ms": 7929,
+  "timestamp_utc": "2026-12-04T07:52:46Z",
+  "duration_ms": 6634,
   "platforms": {
     "github": {
       "platform": "github",
       "status": "ok",
-      "collected_at": "2026-12-03T07:07:05Z",
+      "collected_at": "2026-12-04T07:52:41Z",
       "source": [
         "https://github.com/aspire488/Pipo",
         "https://api.github.com/repos/aspire488/Pipo"
@@ -17,36 +17,36 @@
         "forks": 1,
         "watchers": 0,
         "open_issues": 0,
-        "open_prs": 2,
+        "open_prs": 12,
         "external_contributions": 0,
         "external_issues": 0,
         "releases": 1,
-        "apk_downloads": 68,
-        "all_asset_downloads": 68
+        "apk_downloads": 69,
+        "all_asset_downloads": 69
       },
       "meta": {
         "default_branch": "main",
         "created_at": "2026-09-29T04:23:17Z",
-        "pushed_at": "2026-12-02T02:14:51Z",
+        "pushed_at": "2026-12-03T15:47:15Z",
         "license": "MIT",
         "latest_release_tag": "v1.0",
         "latest_release_date": "2026-10-04T01:17:28Z",
         "latest_release_url": "https://github.com/aspire488/Pipo/releases/tag/v1.0",
-        "latest_commit_sha": "ab416288273a",
-        "latest_commit_date": "2026-12-01T16:18:16Z",
-        "latest_commit_message": "ci(launch-tracker): keep SMTP smoke test opt-in"
+        "latest_commit_sha": "015afb8b59b8",
+        "latest_commit_date": "2026-12-03T09:03:14Z",
+        "latest_commit_message": "Add anonymous Pipo feedback form"
       },
       "errors": [],
       "notes": [
         "traffic unavailable: HTTP 403 (1) (token lacks push access)",
         "release asset downloads are not installs"
       ],
-      "duration_ms": 1441
+      "duration_ms": 1556
     },
     "fdroid": {
       "platform": "fdroid",
       "status": "ok",
-      "collected_at": "2026-12-03T07:07:08Z",
+      "collected_at": "2026-12-04T07:52:43Z",
       "source": [
         "https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356",
         "https://f-droid.org/packages/com.pipo.robot/"
@@ -83,12 +83,12 @@
       "notes": [
         "pipeline failed with zero jobs: runner availability, not a lint result"
       ],
-      "duration_ms": 2995
+      "duration_ms": 2477
     },
     "reddit": {
       "platform": "reddit",
       "status": "blocked",
-      "collected_at": "2026-12-03T07:07:08Z",
+      "collected_at": "2026-12-04T07:52:43Z",
       "source": [
         "https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/"
       ],
@@ -104,12 +104,12 @@
       "notes": [
         "no Reddit credentials; using the public JSON endpoint"
       ],
-      "duration_ms": 68
+      "duration_ms": 62
     },
     "hackernews": {
       "platform": "hackernews",
       "status": "ok",
-      "collected_at": "2026-12-03T07:07:09Z",
+      "collected_at": "2026-12-04T07:52:44Z",
       "source": [
         "https://hn.algolia.com",
         "https://news.ycombinator.com"
@@ -126,12 +126,12 @@
       "notes": [
         "a successful search returning nothing is a measured zero, not missing data"
       ],
-      "duration_ms": 1010
+      "duration_ms": 473
     },
     "product_hunt": {
       "platform": "product_hunt",
       "status": "auth_required",
-      "collected_at": "2026-12-03T07:07:09Z",
+      "collected_at": "2026-12-04T07:52:44Z",
       "source": [
         "https://www.producthunt.com/products/pipo-2",
         "https://api.producthunt.com/v2/api/graphql"
@@ -144,12 +144,12 @@
       "notes": [
         "Product Hunt requires a developer token; votes and comments are not inferred"
       ],
-      "duration_ms": 69
+      "duration_ms": 41
     },
     "freebuff": {
       "platform": "freebuff",
       "status": "partial",
-      "collected_at": "2026-12-03T07:07:09Z",
+      "collected_at": "2026-12-04T07:52:44Z",
       "source": [],
       "metrics": {
         "downloads": 23,
@@ -157,21 +157,21 @@
       },
       "meta": {
         "last_observation_date": "2026-11-13",
-        "observation_age_days": 20.3,
+        "observation_age_days": 21.3,
         "observation_source": "README.md launch note: 'On 13 November 2026, Freebuff reported 23 downloads.'",
         "listing_status": "reported"
       },
       "errors": [],
       "notes": [
         "Freebuff has no public API; the value is a dated human observation",
-        "observation is stale (20.3 days old)"
+        "observation is stale (21.3 days old)"
       ],
       "duration_ms": 0
     },
     "website": {
       "platform": "website",
       "status": "partial",
-      "collected_at": "2026-12-03T07:07:12Z",
+      "collected_at": "2026-12-04T07:52:46Z",
       "source": [
         "https://github.com/aspire488/Pipo",
         "https://github.com/aspire488/Pipo/releases/tag/v1.0",
@@ -196,12 +196,12 @@
       "notes": [
         "not OK: https://f-droid.org/packages/com.pipo.robot/, https://www.producthunt.com/products/pipo-2"
       ],
-      "duration_ms": 2343
+      "duration_ms": 2021
     },
     "xerj": {
       "platform": "xerj",
       "status": "unsupported",
-      "collected_at": "2026-12-03T07:07:12Z",
+      "collected_at": "2026-12-04T07:52:46Z",
       "source": [],
       "metrics": {},
       "meta": {
