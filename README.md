@@ -26,6 +26,7 @@
 <img src="https://img.shields.io/github/actions/workflow/status/aspire488/Pipo/web-pages.yml?branch=main&style=flat-square&label=WEB%20DEPLOY" alt="Web deploy status"/>
 <img src="https://img.shields.io/github/license/aspire488/Pipo?style=flat-square&color=8FF5E2" alt="MIT license"/>
 <img src="https://img.shields.io/badge/SECURITY-POLICY-8FF5E2?style=flat-square" alt="Security policy"/>
+[![Pipo is featured on Gaming World](https://gamingworld.uk/badges/featured-light.svg)](https://gamingworld.uk/previews/pipo?ref=badge)
 
 </div>
 
