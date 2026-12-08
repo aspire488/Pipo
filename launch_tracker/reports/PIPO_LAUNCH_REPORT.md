@@ -1,6 +1,6 @@
 # Pipo - Launch Intelligence Report
 
-**Generated:** 2026-12-07T07:59:53Z  
+**Generated:** 2026-12-08T01:56:10Z  
 **Platforms:** 8 configured, 5 measured, 2 needing attention  
 **Method:** public endpoints only; no app analytics, no install telemetry.  
 **Snapshot:** `launch_tracker/data/latest.json` (git-ignored)
@@ -23,13 +23,13 @@
 
 | Signal | Value | Source | Observed |
 |---|---|---|---|
-| GitHub APK downloads | 88 | GitHub REST API | 2026-12-07T07:59:48Z |
-| Freebuff downloads | 23 | manual observation | 2026-12-07T07:59:51Z |
-| Latest GitHub release | v1.0 | GitHub REST API | 2026-12-07T07:59:48Z |
-| F-Droid package page | 404 | f-droid.org | 2026-12-07T07:59:51Z |
-| F-Droid MR | closed | gitlab.com API | 2026-12-07T07:59:51Z |
+| GitHub APK downloads | 90 | GitHub REST API | 2026-12-08T01:56:01Z |
+| Freebuff downloads | 23 | manual observation | 2026-12-08T01:56:07Z |
+| Latest GitHub release | v1.0 | GitHub REST API | 2026-12-08T01:56:01Z |
+| F-Droid package page | 404 | f-droid.org | 2026-12-08T01:56:07Z |
+| F-Droid MR | closed | gitlab.com API | 2026-12-08T01:56:07Z |
 
-Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a non-deduplicated sum of two different platform counters, not a number of people.
+Reported downloads across counters: **113** (GitHub 90 + Freebuff 23). This is a non-deduplicated sum of two different platform counters, not a number of people.
 
 ## Community traction
 
@@ -52,7 +52,7 @@ Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a
 
 | Metric | Now | 24h | 7d | 30d |
 |---|---|---|---|---|
-| GitHub APK downloads | 88 | +3 | +26 | -- |
+| GitHub APK downloads | 90 | +2 | +28 | -- |
 | GitHub stars | 4 | 0 | 0 | -- |
 | GitHub forks | 1 | 0 | 0 | -- |
 | Reddit score | -- | -- | -- | -- |
@@ -65,8 +65,6 @@ Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a
 
 | When (UTC) | Severity | Platform | Event |
 |---|---|---|---|
-| 2026-11-29 20:27 | normal | GitHub | github apk downloads up: 46 -> 62 |
-| 2026-11-29 20:27 | normal | GitHub | github forks up: 0 -> 1 |
 | 2026-11-29 20:27 | low | GitHub | github open prs down: 10 -> 1 |
 | 2026-11-29 20:27 | normal | GitHub | github stars up: 3 -> 4 |
 | 2026-11-29 20:27 | normal | Freebuff | freebuff adapter: manual -> partial |
@@ -85,6 +83,8 @@ Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a
 | 2026-12-06 07:25 | normal | GitHub | github apk downloads up: 76 -> 85 |
 | 2026-12-06 20:26 | low | GitHub | github all asset downloads up: 85 -> 88 |
 | 2026-12-06 20:26 | normal | GitHub | github apk downloads up: 85 -> 88 |
+| 2026-12-08 01:56 | low | GitHub | github all asset downloads up: 88 -> 90 |
+| 2026-12-08 01:56 | normal | GitHub | github apk downloads up: 88 -> 90 |
 
 ## Issues requiring attention
 
@@ -93,7 +93,7 @@ Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a
 - **Reddit** (BLOCKED by platform): r/fossdroid launch: HTTP 403 (1)
 - _Hacker News_: a successful search returning nothing is a measured zero, not missing data
 - **Product Hunt** (needs credentials): PRODUCT_HUNT_TOKEN not set; public page probe: HTTP 403 (1) Provide `PRODUCT_HUNT_TOKEN`.
-- _Freebuff_: Freebuff has no public API; the value is a dated human observation; observation is stale (24.3 days old)
+- _Freebuff_: Freebuff has no public API; the value is a dated human observation; observation is stale (25.1 days old)
 - _Public surfaces_: not OK: https://f-droid.org/packages/com.pipo.robot/, https://www.producthunt.com/products/pipo-2
 - **XERJ** (unsupported): no public XERJ endpoint exists or is documented; configure base_url to enable
 
@@ -101,12 +101,12 @@ Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a
 
 | Milestone | Target | Now | State |
 |---|---|---|---|
-| GitHub APK downloads | 25 | 88 | reached 2026-11-14 |
-| GitHub APK downloads | 50 | 88 | reached 2026-11-29 |
-| GitHub APK downloads | 100 | 88 | pending |
-| GitHub APK downloads | 250 | 88 | pending |
-| GitHub APK downloads | 500 | 88 | pending |
-| GitHub APK downloads | 1000 | 88 | pending |
+| GitHub APK downloads | 25 | 90 | reached 2026-11-14 |
+| GitHub APK downloads | 50 | 90 | reached 2026-11-29 |
+| GitHub APK downloads | 100 | 90 | pending |
+| GitHub APK downloads | 250 | 90 | pending |
+| GitHub APK downloads | 500 | 90 | pending |
+| GitHub APK downloads | 1000 | 90 | pending |
 | Freebuff downloads | 25 | 23 | pending |
 | Freebuff downloads | 50 | 23 | pending |
 | Freebuff downloads | 100 | 23 | pending |
@@ -127,21 +127,21 @@ Reported downloads across counters: **111** (GitHub 88 + Freebuff 23). This is a
 
 1. Ask an F-Droid maintainer to run CI upstream for MR https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356; the fork pipeline never reached a runner.
 2. GitHub stars are 4/10: one honest post in a FOSS community is the cheapest next step.
-3. Freebuff observation is 24.3 days old; update `data/manual/freebuff.json`.
+3. Freebuff observation is 25.1 days old; update `data/manual/freebuff.json`.
 4. Configure `PRODUCT_HUNT_TOKEN` for Product Hunt.
 
 ## Sources
 
 | Platform | Status | Source | Observed |
 |---|---|---|---|
-| GitHub | measured | https://github.com/aspire488/Pipo, https://api.github.com/repos/aspire488/Pipo | 2026-12-07T07:59:48Z |
-| F-Droid | measured | https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356, https://f-droid.org/packages/com.pipo.robot/ | 2026-12-07T07:59:51Z |
-| Reddit | BLOCKED by platform | https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/ | 2026-12-07T07:59:51Z |
-| Hacker News | measured | https://hn.algolia.com, https://news.ycombinator.com | 2026-12-07T07:59:51Z |
-| Product Hunt | needs credentials | https://www.producthunt.com/products/pipo-2, https://api.producthunt.com/v2/api/graphql | 2026-12-07T07:59:51Z |
-| Freebuff | partial | -- | 2026-12-07T07:59:51Z |
-| Public surfaces | partial | https://github.com/aspire488/Pipo, https://github.com/aspire488/Pipo/releases/tag/v1.0, https://aspire488.github.io/Pipo/ | 2026-12-07T07:59:53Z |
-| XERJ | unsupported | -- | 2026-12-07T07:59:53Z |
+| GitHub | measured | https://github.com/aspire488/Pipo, https://api.github.com/repos/aspire488/Pipo | 2026-12-08T01:56:01Z |
+| F-Droid | measured | https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356, https://f-droid.org/packages/com.pipo.robot/ | 2026-12-08T01:56:07Z |
+| Reddit | BLOCKED by platform | https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/ | 2026-12-08T01:56:07Z |
+| Hacker News | measured | https://hn.algolia.com, https://news.ycombinator.com | 2026-12-08T01:56:07Z |
+| Product Hunt | needs credentials | https://www.producthunt.com/products/pipo-2, https://api.producthunt.com/v2/api/graphql | 2026-12-08T01:56:07Z |
+| Freebuff | partial | -- | 2026-12-08T01:56:07Z |
+| Public surfaces | partial | https://github.com/aspire488/Pipo, https://github.com/aspire488/Pipo/releases/tag/v1.0, https://aspire488.github.io/Pipo/ | 2026-12-08T01:56:10Z |
+| XERJ | unsupported | -- | 2026-12-08T01:56:10Z |
 
 ## Measurement definitions
 
