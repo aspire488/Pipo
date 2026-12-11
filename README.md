@@ -61,24 +61,15 @@ You don't manage him. You drop in and discover what happened.
 
 ## A SMALL, REAL LAUNCH — 14 NOVEMBER 2026
 
-Pipo has begun reaching beyond its developer's own devices. The **v1.0 GitHub APK download count updates automatically** from GitHub Release statistics: [![Pipo v1.0 APK downloads](https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20downloads)](https://github.com/aspire488/Pipo/releases/tag/v1.0). At the time this section was updated, GitHub reported **92 APK downloads**. This is a platform-reported count, not 92 confirmed people or installations; it may include repeat downloads.
+Pipo is out in the world. The Android release is available as a direct APK, and the little 3D world can be explored in a browser. The release badge below stays current with GitHub's published asset-download count.
 
-### GITHUB REPOSITORY TRAFFIC — 14-DAY SNAPSHOT
+<div align="center">
 
-GitHub's repository traffic dashboard reported the following for the 14 days ending 11 December 2026:
+[![Pipo v1.0 APK downloads](https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20downloads)](https://github.com/aspire488/Pipo/releases/tag/v1.0)
 
-| Metric | GitHub-reported activity |
-|:--|--:|
-| Git clones | **555** |
-| Unique cloners | **255** |
-| Repository views | **21** |
-| Unique visitors | **13** |
+</div>
 
-GitHub's *unique cloners* metric counts distinct cloners as measured by GitHub; it does **not** prove 255 individual human developers, users, or installations. Clone events are source-code downloads, not APK downloads. Repository views and unique visitors are separate page-traffic metrics. The referring-sites report showed 4 views from `github.com`; the most-viewed content was the repository overview (14 views, 10 unique visitors). These figures are a dated snapshot, not live counters.
-
-Pipo deliberately has no in-app analytics or account system, so installs, active users and retention are not measured. If you try him, feedback, bug reports and thoughtful contributions are welcome.
-
-Pipo is still early. If you try him, feedback, bug reports and thoughtful contributions are welcome.
+Pipo is intentionally local-first: no account, no ads and no in-app analytics. That means there is no hidden user tracking or claim that a download equals an active installation. The best way to help is to try him, share what feels delightful or broken, and help shape what comes next.
 
 ### FEEDBACK — HELP PIPO GROW
 
