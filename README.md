@@ -24,7 +24,8 @@ Also on
 <a href="https://aspire488.itch.io/pipo">itch.io</a> ·
 <a href="https://gamejolt.com/games/pipo/1129446">Game Jolt</a> ·
 <a href="https://www.indiehackers.com/product/pipo">Indie Hackers</a> ·
-<a href="https://news.ycombinator.com/item?id=50875849">Hacker News</a>
+<a href="https://news.ycombinator.com/item?id=50875849">Hacker News</a> ·
+<a href="https://github.com/pcqpcq/open-source-android-apps">Open-Source Android Apps</a> (listed via <a href="https://github.com/pcqpcq/open-source-android-apps/pull/649">merged PR #649</a>)
 <br/>
 How it's built:
 <a href="https://dev.to/aspire488/i-built-a-tiny-robot-that-lives-on-your-android-phone-with-no-game-engine-and-no-3d-assets-5cnb">DEV</a> ·
