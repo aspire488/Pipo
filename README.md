@@ -20,6 +20,18 @@
 
 <br/><br/>
 
+Also on
+<a href="https://aspire488.itch.io/pipo">itch.io</a> ·
+<a href="https://gamejolt.com/games/pipo/1129446">Game Jolt</a> ·
+<a href="https://www.indiehackers.com/product/pipo">Indie Hackers</a> ·
+<a href="https://news.ycombinator.com/item?id=50875849">Hacker News</a>
+<br/>
+How it's built:
+<a href="https://dev.to/aspire488/i-built-a-tiny-robot-that-lives-on-your-android-phone-with-no-game-engine-and-no-3d-assets-5cnb">DEV</a> ·
+<a href="https://medium.com/@joeljigo3/i-built-a-tiny-robot-that-lives-on-your-android-phone-with-no-game-engine-and-no-3d-assets-2652198cec3a">Medium</a>
+
+<br/><br/>
+
 <img src="https://img.shields.io/github/v/release/aspire488/Pipo?display_name=tag&style=flat-square&color=8FF5E2&label=LATEST%20RELEASE" alt="Latest release"/>
 <img src="https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20DOWNLOADS" alt="Pipo v1.0 GitHub APK downloads"/>
 <img src="https://img.shields.io/github/actions/workflow/status/aspire488/Pipo/build-apk.yml?branch=main&style=flat-square&label=ANDROID%20BUILD" alt="Android build status"/>
