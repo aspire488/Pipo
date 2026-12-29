@@ -1,5 +1,7 @@
-Builds no longer carry any AI provider key, and release signing no longer falls back to the debug key.
+A new 3D room, two new games, and safer release builds.
 
-- Provider API keys are now empty in every build type (debug included); networked AI goes through your own proxy
-- A release build fails immediately if the release keystore is missing, instead of silently shipping a debug-signed APK
-- versionCode 2, versionName 1.1 so this installs over 1.0
+- Optional 3D room with the same Pipo, Nib and Blender-built props as the web world
+- Forest Hills, Pipo Football and Pipo's Pattern; Memory Match now has saved levels
+- Provider keys are empty in every build type; networked AI only via your own proxy
+- A release build now fails without the release keystore instead of falling back to debug signing
+- versionCode 2, versionName 1.1, so this installs over 1.0
