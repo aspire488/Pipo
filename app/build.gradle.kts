@@ -15,8 +15,8 @@ android {
         applicationId = "com.pipo.robot"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Chat brains. Provider keys are NEVER compiled into an APK — not even a debug one: anything
@@ -132,8 +132,6 @@ dependencies {
     implementation("com.alphacephei:vosk-android:0.3.75")
     implementation("net.java.dev.jna:jna:5.19.1@aar")
     debugImplementation("androidx.compose.ui:ui-tooling")
-    // Unity world, only when it has been exported (see settings.gradle.kts)
-    if (rootProject.findProject(":unityLibrary") != null) implementation(project(":unityLibrary"))
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")

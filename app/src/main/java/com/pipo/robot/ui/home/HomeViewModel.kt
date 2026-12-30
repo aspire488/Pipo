@@ -433,8 +433,6 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         sensors?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sensors.registerListener(shakeListener, it, SensorManager.SENSOR_DELAY_UI) }
         // the online AI only if you've left it on (Settings → Privacy)
         brain = if (settings.onlineAi) (brain.takeIf { it !== NoBrain } ?: Brains.fromBuild()) else NoBrain
-        world3d = settings.world3d
-        unityWorld = settings.unityWorld
 
         var digest: String? = null
         var fromMessage = false
@@ -2194,12 +2192,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     fun toggleSuit() { registerInteraction(); if (rig.suit > 0) suitOff() else suitUp(fly = false) }
 
     /* ================================================================ */
-    /*  3D stage bridge (ui/home/Stage3D.kt + assets/stage)              */
+    /*  tool status (what a tool/action is doing right now)              */
     /* ================================================================ */
 
-    /** The 3D room is on (Settings → Motion → 3D room). Off = the classic 2.5D room. */
-    var world3d by mutableStateOf(true)
-    @Volatile var stageReady = false
     private var ownsCardboard = false
 
     /** What a tool/action is doing right now, for the holo panel. Set only from real outcomes. */
@@ -2212,108 +2207,6 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private fun toolDone(title: String, detail: String, ok: Boolean) {
         tool = ToolStatus(title, detail, if (ok) "ok" else "fail", clock)
         toast = Triple(++toastSeq, (if (ok) "✓ " else "✕ ") + "$title: $detail", if (ok) "ok" else "fail")
-    }
-
-    private fun stageAiState(): String {
-        val t = tool
-        return when {
-            listening -> "listening"
-            t != null && t.status == "running" -> "working"
-            aiThinking -> "thinking"
-            t != null && clock - t.at < 2.6f -> if (t.status == "ok") "success" else "error"
-            rig.talking -> "speaking"
-            else -> "idle"
-        }
-    }
-
-    /** One frame of truth for the stage, as JSON. Called ~30 times a second while it's shown. */
-    fun stageState(): String {
-        val p = rig.pose
-        val trip = if (away) repo.read { it.trip } else null
-        val t = tool?.takeIf { it.status == "running" || clock - it.at < 4.5f }
-        val b = bubble
-        return kotlinx.serialization.json.buildJsonObject {
-            put("x", pipoX); put("lift", lift)
-            put("pose", kotlinx.serialization.json.buildJsonObject {
-                put("bob", p.bob); put("squash", p.squash); put("stretch", p.stretchX); put("lean", p.lean)
-                put("headTilt", p.headTilt); put("headBob", p.headBob); put("armL", p.armL); put("armR", p.armR)
-                put("legL", p.legL); put("legR", p.legR); put("spread", p.legSpread); put("sit", p.sit); put("lie", p.lie)
-                put("jump", p.jump); put("crouch", p.crouch); put("cross", p.cross); put("cover", p.cover); put("hold", p.hold)
-                put("shake", p.shakeX); put("yaw", rig.yaw + p.spin); put("headYaw", rig.headYaw)
-            })
-            put("expr", rig.expr.name); put("mood", rig.mood.name); put("talking", rig.talking); put("sleepy", inBed)
-            put("look", kotlinx.serialization.json.JsonArray(listOf(kotlinx.serialization.json.JsonPrimitive(rig.lookX), kotlinx.serialization.json.JsonPrimitive(rig.lookY))))
-            put("suit", kotlinx.serialization.json.buildJsonObject {
-                put("mk", rig.suit); put("cardboard", rig.cardboard); put("owned", armorMark); put("ownedCardboard", ownsCardboard); put("flying", clock < flyUntil)
-            })
-            put("nib", kotlinx.serialization.json.buildJsonObject {
-                put("x", petX); put("anim", pet.anim.name); put("visible", petHome || trip?.withPet == true); put("withPipo", trip?.withPet == true)
-                put("facing", if (pet.facing > 0) 1.2f else -1.2f)
-            })
-            put("away", away); put("place", trip?.placeId?.let { kotlinx.serialization.json.JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull)
-            put("ai", kotlinx.serialization.json.buildJsonObject {
-                put("state", stageAiState())
-                put("panel", t?.let { kotlinx.serialization.json.buildJsonObject { put("title", it.title); put("detail", it.detail); put("status", it.status) } } ?: kotlinx.serialization.json.JsonNull)
-            })
-            if (b != null) put("say", kotlinx.serialization.json.buildJsonObject { put("id", b.id); put("who", "pipo"); put("text", b.text) })
-            else nibLine?.let { line -> put("say", kotlinx.serialization.json.buildJsonObject { put("id", "nib:${line.hashCode()}"); put("who", "nib"); put("text", line) }) }
-            toast?.let { (id, text, kind) -> put("toast", kotlinx.serialization.json.buildJsonObject { put("id", id); put("text", text); put("kind", kind) }) }
-            put("hud", kotlinx.serialization.json.buildJsonObject {
-                put("asleep", inBed)
-                put("choices", kotlinx.serialization.json.JsonArray(b?.choices.orEmpty().map { kotlinx.serialization.json.JsonPrimitive(it.label) }))
-            })
-            put("env", kotlinx.serialization.json.buildJsonObject { put("hour", room.hour); put("weather", weather.kind.name.lowercase()) })
-        }.toString()
-    }
-
-    /** Quick actions from the stage. Each goes through the same engine path as saying it. */
-    fun stageAction(id: String) {
-        when {
-            id == "suit" -> toggleSuit()
-            id == "dance" -> sendChat("dance")
-            id == "sleep" -> sendChat(if (inBed) "wake up" else "go to sleep")
-            id == "weather" -> sendChat("what's the weather like?")
-            id == "forest" -> sendChat(if (away) "come home" else "let's go to forest hills")
-            id.startsWith("findout:") -> id.removePrefix("findout:").trim().takeIf { it.isNotEmpty() }?.let { sendChat("find out $it") }
-            id.startsWith("choice:") -> bubble?.choices?.getOrNull(id.removePrefix("choice:").toIntOrNull() ?: -1)?.let { pickChoice(it) }
-        }
-    }
-
-    /** Taps resolved by the stage's own 3D picking. */
-    fun stageTap(target: String) {
-        if (reveal != null) { reveal = null; return }
-        if (doorNote != null) { doorNote = null; return }
-        when {
-            target == "pipo" -> if (hideSpot != null && activity == ActivityType.HIDE) found() else tapPipo()
-            target == "nib" -> tapPet()
-            target.startsWith("obj:") -> {
-                val id = target.removePrefix("obj:")
-                if (away && id == "door") { registerInteraction(); repo.read { it.trip }?.let { t -> doorNote = Trips.doorNote(t, mood == Mood.MISCHIEVOUS) } }
-                else if (!away && SceneGeo.objects.any { it.id == id }) { registerInteraction(); tapObject(id) }
-            }
-            target.startsWith("floor:") && !away && !inBed -> target.removePrefix("floor:").toFloatOrNull()?.let { x ->
-                registerInteraction(); interrupt(); activity = null
-                enqueue(Beat.Move(x.coerceIn(8f, SceneGeo.WORLD_W - 8f)))
-            }
-        }
-    }
-
-    /** The Unity world is on (Settings → Motion, only when the build includes it). */
-    var unityWorld by mutableStateOf(false)
-
-    /** What Unity reports. Only validated v1 events arrive here (UnityBridge.parse); the app decides what they mean. */
-    fun onUnityEvent(e: com.pipo.robot.unity.UnityBridge.Event) {
-        val target = e.target.orEmpty()
-        when (e.type) {
-            "interaction" -> when {
-                target == "pipo" || target == "nib" -> stageTap(target)
-                target.startsWith("object:") -> stageTap("obj:" + target.removePrefix("object:"))
-                target.startsWith("npc:") -> com.pipo.robot.data.Npcs.byId(target.removePrefix("npc:"))?.let { n -> registerInteraction(); enqueue(Beat.Say("That's ${n.name}. ${if (away) "Hi, ${n.name}!" else ""}".trim(), Sfx.BEEP)) }
-                target.startsWith("item:") || target.startsWith("critter:") -> { registerInteraction(); rig.showEmote(EmoteKind.SPARKLE) }
-            }
-            "navRequest" -> if (target == "door:home" && away) sendChat("come home")
-            "error" -> if (com.pipo.robot.BuildConfig.DEBUG) android.util.Log.w("PipoUnity", e.message.orEmpty())
-        }
     }
 
     /** "Suit off": the armor comes off, all of it, and stays off. */

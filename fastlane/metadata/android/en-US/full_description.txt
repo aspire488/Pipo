@@ -24,11 +24,10 @@ GAMES AND A JOURNAL
 Ten games to play with him, including Pipo Football and Pipo's Pattern, plus a journal written in his
 own hand and a slow background mystery with no quest markers.
 
-DRAWN IN CODE, WITH AN OPTIONAL 3D ROOM
-No game engine and no sprite sheets. Pipo, his room, the weather and the parallax outside are
-procedural drawings with a small 2.5D projection, which is how he turns through front, three-quarter,
-profile and back. The optional 3D room uses the same Blender-built character and props as the web
-world, rendered locally with Three.js. The app is about 26 MB.
+DRAWN IN CODE
+No game engine, no 3D models and no sprite sheets. Pipo, his room, the weather and the parallax
+outside are procedural drawings with a small 2.5D projection, which is how he turns through front,
+three-quarter, profile and back.
 
 PRIVATE BY DEFAULT
 One JSON save file on your device. No account, no analytics, no advertising, no in-app purchases, no

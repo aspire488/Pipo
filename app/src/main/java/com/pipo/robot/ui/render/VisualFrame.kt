@@ -9,8 +9,8 @@ import com.pipo.robot.engine.Expr
  * The boundary between Pipo's brain and whatever draws him.
  *
  * Everything a renderer needs for one frame, as plain values. The deterministic engine and the
- * HomeViewModel stay the only source of truth; a renderer (today the procedural 2.5D painters,
- * later the Blender-built 3D assets — see docs/3D_PIPELINE.md) only *reads* this. It never decides
+ * HomeViewModel stay the only source of truth; a renderer (the procedural 2.5D painters) only
+ * *reads* this. It never decides
  * where Pipo is, what he's doing or what's in the room.
  *
  * Units: world x in "u" along the room (0 … SceneGeo.WORLD_W), heights in u above the floor,
@@ -48,8 +48,7 @@ data class PipoVisual(
 data class NibVisual(val x: Float, val facing: Float, val anim: PetAnim, val lookX: Float, val lookY: Float, val blink: Float)
 
 /**
- * Stable names shared with the Blender asset pipeline: animation clips and face shape keys are
- * named after these enums, so a 3D renderer can map state → clip without a lookup table drifting.
+ * Stable names for Pipo's poses and faces, so every painter maps state the same way.
  */
 object AssetNames {
     fun clip(a: AnimState) = "PIPO_" + a.name

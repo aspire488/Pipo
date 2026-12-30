@@ -183,19 +183,9 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
         else micLauncher.launch(Manifest.permission.RECORD_AUDIO)
     }
 
-    // 3D room unless it's switched off or this phone can't run it (then the painted room, same Pipo)
-    var stageFailed by remember { mutableStateOf(false) }
-    val use3d = vm.world3d && !stageFailed
-    // the Unity world, when this build has it and you switched it on; the WebView stage otherwise
-    var unityFailed by remember { mutableStateOf(false) }
-    val useUnity = use3d && vm.unityWorld && com.pipo.robot.unity.UnityBridge.available && !unityFailed
-    val webHud = use3d && !useUnity   // the WebView stage draws its own bubbles and composer; Unity uses ours
-
     Box(Modifier.fillMaxSize().background(PipoPalette.night)) {
         // ---------------- the world
-        if (useUnity) com.pipo.robot.unity.UnityStage(vm, onFailed = { unityFailed = true })
-        else if (use3d) Stage3D(vm, onMenu = { menuOpen = true }, onMic = { mic() }, onGames = { gamesOpen = true }, onFailed = { stageFailed = true })
-        else Canvas(
+        Canvas(
             Modifier.fillMaxSize()
                 // screen readers: what's actually going on in the room, in plain words
                 .semantics { contentDescription = vm.sceneDescription; liveRegion = LiveRegionMode.Polite }
@@ -295,7 +285,7 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
         }
 
         // ---------------- Nib's own little bubble (Nib talks for itself), over Nib's head
-        vm.nibLine?.takeIf { !use3d }?.let { line ->
+        vm.nibLine?.let { line ->
             Box(
                 Modifier
                     .layout { m, c ->
@@ -315,7 +305,7 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
         }
 
         // ---------------- speech bubble, anchored above Pipo's head every frame
-        val bubble = vm.bubble.takeIf { !webHud }   // the WebView stage draws its own bubbles
+        val bubble = vm.bubble
         if (bubble != null) {
             val density = LocalDensity.current
             val gap = with(density) { 14.dp.toPx() }
@@ -326,8 +316,7 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
                         @Suppress("UNUSED_VARIABLE") val tick = vm.frame
                         val p = m.measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = min(c.maxWidth, maxW)))
                         layout(c.maxWidth, c.maxHeight) {
-                            // Unity draws Pipo itself: the bubble sits above where its camera frames his head
-                            val h = if (useUnity) Offset(c.maxWidth / 2f, c.maxHeight * 0.3f) else vm.headView()
+                            val h = vm.headView()
                             val x = (h.x - p.width / 2f).coerceIn(16f, (c.maxWidth - p.width - 16f).coerceAtLeast(16f))
                             val lo = gap * 5
                             val hi = (c.maxHeight - p.height).toFloat().coerceAtLeast(lo)
@@ -383,7 +372,7 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
         }
 
         // ---------------- your last line
-        vm.userLine?.takeIf { !webHud }?.let {
+        vm.userLine?.let {
             Box(
                 Modifier.align(Alignment.BottomEnd).windowInsetsPadding(WindowInsets.safeDrawing).imePadding()
                     .padding(end = 16.dp, bottom = if (vm.openChat) 84.dp else 92.dp).widthIn(max = 260.dp)
@@ -393,7 +382,7 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
 
         // ---------------- top-right menu (subtle)
         Box(Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp)) {
-            if (!webHud) RoundButton(Glyph.MENU, { menuOpen = true }, size = 48.dp, bg = PipoPalette.card.copy(alpha = 0.55f), description = "Menu")
+            RoundButton(Glyph.MENU, { menuOpen = true }, size = 48.dp, bg = PipoPalette.card.copy(alpha = 0.55f), description = "Menu")
             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 DropdownMenuItem(text = { Text("Journal") }, onClick = { menuOpen = false; onNavigate("journal") })
                 DropdownMenuItem(text = { Text("Map") }, onClick = { menuOpen = false; onNavigate("map") })
@@ -407,7 +396,6 @@ fun HomeScreen(vm: HomeViewModel, consumeLaunch: () -> LaunchInfo?, onNavigate: 
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing).imePadding().padding(16.dp)) {
             when {
                 vm.listening -> ListeningPill(vm) { vm.stopListening() }
-                webHud -> Unit   // the WebView stage has the composer and quick actions
                 vm.openChat -> ChatField(chatText, { chatText = it }, placeholder = if (vm.away) "Text Pipo…" else "Say something to Pipo…", onSend = {
                     // sent: the keyboard goes away so you can watch him answer (and do it)
                     vm.sendChat(chatText); chatText = ""; keyboard?.hide(); focus.clearFocus(); vm.openChat = false

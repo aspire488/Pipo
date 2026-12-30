@@ -1,0 +1,6 @@
+Back to the classic painted room: Pipo is drawn in code again, with no 3D.
+
+- Removed the 3D room and its 3D models; the app is smaller and lighter on older phones
+- Keeps Forest Hills, Pipo Football, Pipo's Pattern and Memory Match levels
+- Keeps the safer release builds (no provider keys, no debug-signed releases)
+- versionCode 3, versionName 1.2, so this installs over 1.0 and 1.1
