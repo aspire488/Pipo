@@ -53,7 +53,7 @@ in the APK.
 ### About the GitHub release build specifically
 
 The APK published at
-<https://github.com/aspire488/Pipo/releases/download/v1.0/Pipo.apk> contains **no API keys and no proxy
+<https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk> contains **no API keys and no proxy
 URL**. `AiEndpoints` therefore reports online AI as unavailable, and every chat reply comes from the
 on-device, rule-based brain. The online-AI rows above describe what happens **only** if you build Pipo
 yourself with your own proxy (`server/` in the repository). This is deliberate: a key inside an APK can

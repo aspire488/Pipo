@@ -6,11 +6,11 @@
 
 <div align="center">
 
-<a href="https://github.com/aspire488/Pipo/releases/download/v1.0/Pipo.apk"><img src="https://img.shields.io/badge/⬇%20DOWNLOAD%20PIPO%20APK-INSTALL%20ON%20ANDROID-8FF5E2?style=for-the-badge&labelColor=111827" alt="Download Pipo APK"/></a>
+<a href="https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk"><img src="https://img.shields.io/badge/⬇%20DOWNLOAD%20PIPO%20APK-INSTALL%20ON%20ANDROID-8FF5E2?style=for-the-badge&labelColor=111827" alt="Download Pipo APK"/></a>
 
 <br/>
 
-<a href="https://github.com/aspire488/Pipo/releases/tag/v1.0"><strong>VIEW RELEASE NOTES ↗</strong></a>
+<a href="https://github.com/aspire488/Pipo/releases/latest"><strong>VIEW RELEASE NOTES ↗</strong></a>
 &nbsp;&nbsp; · &nbsp;&nbsp;
 <a href="https://www.producthunt.com/products/pipo-2?launch=pipo-3"><strong>FIND PIPO ON PRODUCT HUNT ↗</strong></a>
 &nbsp;&nbsp; · &nbsp;&nbsp;
@@ -34,7 +34,7 @@ How it's built:
 <br/><br/>
 
 <img src="https://img.shields.io/github/v/release/aspire488/Pipo?display_name=tag&style=flat-square&color=8FF5E2&label=LATEST%20RELEASE" alt="Latest release"/>
-<img src="https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20DOWNLOADS" alt="Pipo v1.0 GitHub APK downloads"/>
+<img src="https://img.shields.io/github/downloads/aspire488/Pipo/total?style=flat-square&color=8FF5E2&label=APK%20DOWNLOADS" alt="Pipo GitHub APK downloads, all releases"/>
 <img src="https://img.shields.io/github/actions/workflow/status/aspire488/Pipo/build-apk.yml?branch=main&style=flat-square&label=ANDROID%20BUILD" alt="Android build status"/>
 <img src="https://img.shields.io/github/actions/workflow/status/aspire488/Pipo/web-pages.yml?branch=main&style=flat-square&label=WEB%20DEPLOY" alt="Web deploy status"/>
 <img src="https://img.shields.io/github/license/aspire488/Pipo?style=flat-square&color=8FF5E2" alt="MIT license"/>
@@ -53,7 +53,7 @@ How it's built:
 
 </div>
 
-**Pipo is an Android app.** A little robot lives in his own room on your phone and gets on with his day: his own traits, moods and memories, a pet called Nib, and a world that keeps moving while you are away. Free, offline-first, no ads, no analytics, MIT-licensed. **Install it in one tap: [download the APK](https://github.com/aspire488/Pipo/releases/download/v1.0/Pipo.apk).**
+**Pipo is an Android app.** A little robot lives in his own room on your phone and gets on with his day: his own traits, moods and memories, a pet called Nib, and a world that keeps moving while you are away. Free, offline-first, no ads, no analytics, MIT-licensed. **Install it in one tap: [download the APK](https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk).**
 
 <div align="center">
 
@@ -78,7 +78,7 @@ Pipo is out in the world. The Android release is available as a direct APK, and 
 
 <div align="center">
 
-[![Pipo v1.0 APK downloads](https://img.shields.io/github/downloads/aspire488/Pipo/v1.0/total?style=flat-square&color=8FF5E2&label=APK%20downloads)](https://github.com/aspire488/Pipo/releases/tag/v1.0)
+[![Pipo APK downloads, all releases](https://img.shields.io/github/downloads/aspire488/Pipo/total?style=flat-square&color=8FF5E2&label=APK%20downloads)](https://github.com/aspire488/Pipo/releases/latest)
 
 </div>
 
@@ -139,7 +139,7 @@ A round amber robot-pet with moods, habits and a talent for stealing shiny thing
 
 ## THE WORLD IS OPEN
 
-| <a href="https://aspire488.github.io/Pipo/"><strong>01 — WALK IN</strong></a> | <a href="https://aspire488.github.io/Pipo/classic/"><strong>02 — THE CLASSIC WORLD</strong></a> | <a href="https://github.com/aspire488/Pipo/releases/tag/v1.0"><strong>03 — TAKE HIM WITH YOU</strong></a> |
+| <a href="https://aspire488.github.io/Pipo/"><strong>01 — WALK IN</strong></a> | <a href="https://aspire488.github.io/Pipo/classic/"><strong>02 — THE CLASSIC WORLD</strong></a> | <a href="https://github.com/aspire488/Pipo/releases/latest"><strong>03 — TAKE HIM WITH YOU</strong></a> |
 |:--:|:--:|:--:|
 | <sub>Explore the living 3D room. Find Pipo. Follow his day.</sub> | <sub>The original 2D world, still alive.</sub> | <sub>Install the Android app and meet the deeper simulation.</sub> |
 
@@ -161,7 +161,7 @@ A round amber robot-pet with moods, habits and a talent for stealing shiny thing
 
 <div align="center">
 
-<a href="https://github.com/aspire488/Pipo/releases/download/v1.0/Pipo.apk"><img src="https://img.shields.io/badge/GET%20PIPO%201.0-DOWNLOAD%20APK%20%E2%86%93-8FF5E2?style=for-the-badge&labelColor=111827" alt="Download Pipo 1.0 APK"/></a>
+<a href="https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk"><img src="https://img.shields.io/badge/GET%20PIPO%201.1-DOWNLOAD%20APK%20%E2%86%93-8FF5E2?style=for-the-badge&labelColor=111827" alt="Download Pipo 1.1 APK"/></a>
 
 <br/>
 
@@ -169,7 +169,7 @@ A round amber robot-pet with moods, habits and a talent for stealing shiny thing
 
 </div>
 
-1. Download **[Pipo.apk](https://github.com/aspire488/Pipo/releases/download/v1.0/Pipo.apk)**.
+1. Download **[Pipo.apk](https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk)**.
 2. Open it on your Android device.
 3. If prompted, allow your browser or file manager to install unknown apps.
 4. Install Pipo and open him.
@@ -185,7 +185,7 @@ Release asset SHA-256:
 911b61a523da2b0c91c747fdf87fcbfcd318b6bde458385b3bd69c2c121e3526
 ```
 
-[Release v1.0 and all release details](https://github.com/aspire488/Pipo/releases/tag/v1.0).
+[Release v1.1 and all release details](https://github.com/aspire488/Pipo/releases/latest).
 
 </details>
 
