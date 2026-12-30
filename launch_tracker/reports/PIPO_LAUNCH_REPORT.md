@@ -1,6 +1,6 @@
 # Pipo - Launch Intelligence Report
 
-**Generated:** 2026-12-29T23:31:52Z  
+**Generated:** 2026-12-30T06:12:51Z  
 **Platforms:** 8 configured, 5 measured, 2 needing attention  
 **Method:** public endpoints only; no app analytics, no install telemetry.  
 **Snapshot:** `launch_tracker/data/latest.json` (git-ignored)
@@ -23,11 +23,11 @@
 
 | Signal | Value | Source | Observed |
 |---|---|---|---|
-| GitHub APK downloads | 145 | GitHub REST API | 2026-12-29T23:31:40Z |
-| Freebuff downloads | 23 | manual observation | 2026-12-29T23:31:49Z |
-| Latest GitHub release | v1.0 | GitHub REST API | 2026-12-29T23:31:40Z |
-| F-Droid package page | 404 | f-droid.org | 2026-12-29T23:31:45Z |
-| F-Droid MR | opened | gitlab.com API | 2026-12-29T23:31:45Z |
+| GitHub APK downloads | 145 | GitHub REST API | 2026-12-30T06:12:46Z |
+| Freebuff downloads | 23 | manual observation | 2026-12-30T06:12:49Z |
+| Latest GitHub release | v1.0 | GitHub REST API | 2026-12-30T06:12:46Z |
+| F-Droid package page | 404 | f-droid.org | 2026-12-30T06:12:49Z |
+| F-Droid MR | opened | gitlab.com API | 2026-12-30T06:12:49Z |
 
 Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is a non-deduplicated sum of two different platform counters, not a number of people.
 
@@ -36,7 +36,7 @@ Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is 
 | Signal | Value |
 |---|---|
 | GitHub stars | 3 |
-| GitHub forks | 1 |
+| GitHub forks | 2 |
 | GitHub watchers | 0 |
 | Open issues | 0 |
 | Open pull requests | 11 |
@@ -54,7 +54,7 @@ Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is 
 |---|---|---|---|---|
 | GitHub APK downloads | 145 | +11 | +53 | +83 |
 | GitHub stars | 3 | 0 | -1 | -1 |
-| GitHub forks | 1 | 0 | 0 | 0 |
+| GitHub forks | 2 | +1 | +1 | +1 |
 | Reddit score | -- | -- | -- | -- |
 | Reddit comments | -- | -- | -- | -- |
 | HN points | 0 | 0 | 0 | 0 |
@@ -65,7 +65,6 @@ Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is 
 
 | When (UTC) | Severity | Platform | Event |
 |---|---|---|---|
-| 2026-12-25 22:49 | low | GitHub | github all asset downloads up: 128 -> 130 |
 | 2026-12-25 22:49 | normal | GitHub | github apk downloads up: 128 -> 130 |
 | 2026-12-26 05:46 | low | GitHub | github all asset downloads up: 130 -> 131 |
 | 2026-12-26 05:46 | normal | GitHub | github apk downloads up: 130 -> 131 |
@@ -85,6 +84,7 @@ Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is 
 | 2026-12-29 23:31 | low | F-Droid | fdroid mr comments up: 3 -> 4 |
 | 2026-12-29 23:31 | low | F-Droid | fdroid pipeline jobs up: 0 -> 9 |
 | 2026-12-29 23:31 | low | F-Droid | fdroid pipelines up: 3 -> 4 |
+| 2026-12-30 06:12 | normal | GitHub | github forks up: 1 -> 2 |
 
 ## Issues requiring attention
 
@@ -92,7 +92,7 @@ Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is 
 - **Reddit** (BLOCKED by platform): r/fossdroid launch: HTTP 403 (1)
 - _Hacker News_: a successful search returning nothing is a measured zero, not missing data
 - **Product Hunt** (needs credentials): PRODUCT_HUNT_TOKEN not set; public page probe: HTTP 403 (1) Provide `PRODUCT_HUNT_TOKEN`.
-- _Freebuff_: Freebuff has no public API; the value is a dated human observation; observation is stale (47.0 days old)
+- _Freebuff_: Freebuff has no public API; the value is a dated human observation; observation is stale (47.3 days old)
 - _Public surfaces_: not OK: https://f-droid.org/packages/com.pipo.robot/, https://www.producthunt.com/products/pipo-2
 - **XERJ** (unsupported): no public XERJ endpoint exists or is documented; configure base_url to enable
 - **F-Droid**: MR open with no reviewer assigned yet.
@@ -126,21 +126,21 @@ Reported downloads across counters: **168** (GitHub 145 + Freebuff 23). This is 
 ## Next actions
 
 1. GitHub stars are 3/10: one honest post in a FOSS community is the cheapest next step.
-2. Freebuff observation is 47 days old; update `data/manual/freebuff.json`.
+2. Freebuff observation is 47.3 days old; update `data/manual/freebuff.json`.
 3. Configure `PRODUCT_HUNT_TOKEN` for Product Hunt.
 
 ## Sources
 
 | Platform | Status | Source | Observed |
 |---|---|---|---|
-| GitHub | measured | https://github.com/aspire488/Pipo, https://api.github.com/repos/aspire488/Pipo | 2026-12-29T23:31:40Z |
-| F-Droid | partial | https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356, https://f-droid.org/packages/com.pipo.robot/ | 2026-12-29T23:31:45Z |
-| Reddit | BLOCKED by platform | https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/ | 2026-12-29T23:31:45Z |
-| Hacker News | measured | https://hn.algolia.com, https://news.ycombinator.com | 2026-12-29T23:31:49Z |
-| Product Hunt | needs credentials | https://www.producthunt.com/products/pipo-2, https://api.producthunt.com/v2/api/graphql | 2026-12-29T23:31:49Z |
-| Freebuff | partial | -- | 2026-12-29T23:31:49Z |
-| Public surfaces | partial | https://github.com/aspire488/Pipo, https://github.com/aspire488/Pipo/releases/tag/v1.0, https://aspire488.github.io/Pipo/ | 2026-12-29T23:31:52Z |
-| XERJ | unsupported | -- | 2026-12-29T23:31:52Z |
+| GitHub | measured | https://github.com/aspire488/Pipo, https://api.github.com/repos/aspire488/Pipo | 2026-12-30T06:12:46Z |
+| F-Droid | partial | https://gitlab.com/fdroid/fdroiddata/-/merge_requests/57356, https://f-droid.org/packages/com.pipo.robot/ | 2026-12-30T06:12:49Z |
+| Reddit | BLOCKED by platform | https://www.reddit.com/r/fossdroid/comments/1xvygzx/app_pipo_an_autonomous_little_robot_living_on/ | 2026-12-30T06:12:49Z |
+| Hacker News | measured | https://hn.algolia.com, https://news.ycombinator.com | 2026-12-30T06:12:49Z |
+| Product Hunt | needs credentials | https://www.producthunt.com/products/pipo-2, https://api.producthunt.com/v2/api/graphql | 2026-12-30T06:12:49Z |
+| Freebuff | partial | -- | 2026-12-30T06:12:49Z |
+| Public surfaces | partial | https://github.com/aspire488/Pipo, https://github.com/aspire488/Pipo/releases/tag/v1.0, https://aspire488.github.io/Pipo/ | 2026-12-30T06:12:51Z |
+| XERJ | unsupported | -- | 2026-12-30T06:12:51Z |
 
 ## Measurement definitions
 
