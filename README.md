@@ -161,11 +161,13 @@ A round amber robot-pet with moods, habits and a talent for stealing shiny thing
 
 <div align="center">
 
-<a href="https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk"><img src="https://img.shields.io/badge/GET%20PIPO%201.1-DOWNLOAD%20APK%20%E2%86%93-8FF5E2?style=for-the-badge&labelColor=111827" alt="Download Pipo 1.1 APK"/></a>
+<a href="https://github.com/aspire488/Pipo/releases/latest/download/Pipo.apk"><img src="https://img.shields.io/badge/GET%20PIPO%201.2-DOWNLOAD%20APK%20%E2%86%93-8FF5E2?style=for-the-badge&labelColor=111827" alt="Download Pipo 1.2 APK"/></a>
 
 <br/>
 
-<sub>Android 8.0+ · APK · 26.1 MB · SHA-256 verified release asset</sub>
+<sub>Android 8.0+ · APK · 26.2 MB · SHA-256 verified release asset</sub>
+
+<sub>✅ Tested on <a href="https://wasmdroid.dev">wasmdroid</a> (Android 17 in the browser): 1.2 installs fresh and as an update over 1.0 and 1.1, keeps Pipo's save, and draws the painted room with no crashes.</sub>
 
 </div>
 
@@ -182,10 +184,10 @@ A round amber robot-pet with moods, habits and a talent for stealing shiny thing
 Release asset SHA-256:
 
 ```text
-911b61a523da2b0c91c747fdf87fcbfcd318b6bde458385b3bd69c2c121e3526
+dafc76226eccb6201b1fd82b3a217a0917a096983b991935a06800b1649ef666
 ```
 
-[Release v1.1 and all release details](https://github.com/aspire488/Pipo/releases/latest).
+[Release v1.2 and all release details](https://github.com/aspire488/Pipo/releases/latest).
 
 </details>
 
